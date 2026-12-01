@@ -17,8 +17,8 @@ use LesDocumentor\Route\Attribute\DocInputProvided;
 use LesValueObject\String\Format\Exception\NotFormat;
 use LesDomain\Identifier\Generator\IdentifierGenerator;
 use LesHttp\Middleware\Route\Handler\Response\HandleResponse;
-use LesHttp\Middleware\Route\Handler\Response\CreatedHandleResponse;
 use LesAbstractService\Http\Resource\Handler\Response\CreatedResponse;
+use LesHttp\Middleware\Route\Handler\Response\Success\CreatedHandleResponse;
 
 #[DocInputProvided(['id', 'occurredOn', 'headers'])]
 #[DocHttpResponse(CreatedResponse::class, 201)]

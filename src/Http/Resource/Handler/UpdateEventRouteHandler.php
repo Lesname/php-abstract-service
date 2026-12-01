@@ -10,7 +10,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use LesDocumentor\Route\Attribute\DocHttpResponse;
 use LesDocumentor\Route\Attribute\DocInputProvided;
 use LesHttp\Middleware\Route\Handler\Response\HandleResponse;
-use LesHttp\Middleware\Route\Handler\Response\EmptyHandleResponse;
+use LesHttp\Middleware\Route\Handler\Response\Success\EmptyHandleResponse;
 
 #[DocInputProvided(['occurredOn', 'headers'])]
 #[DocHttpResponse(code: 204)]
@@ -22,7 +22,6 @@ final class UpdateEventRouteHandler extends AbstractEventRouteHandler
     #[Override]
     protected function createResponse(ServerRequestInterface $request, Event $event): HandleResponse
     {
-        // @phpstan-ignore possiblyImpure.new
         return new EmptyHandleResponse();
     }
 }

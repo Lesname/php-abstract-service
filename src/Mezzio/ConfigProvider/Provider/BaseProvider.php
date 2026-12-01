@@ -150,7 +150,6 @@ final class BaseProvider
 
                     DbalStore::class => ReflectionFactory::class,
 
-                    Queue\RabbitMqQueue::class => RabbitMqQueueFactory::class,
                     Queue\DbalQueue::class => ReflectionFactory::class,
 
                     FiberSubscriptionsPublisher::class => AbstractSubscriptionsPublisherFactory::class,
@@ -269,12 +268,10 @@ final class BaseProvider
 
     /**
      * @return array{defaultLocale: string, translation: array<string, array<string>>}
-     *
-     * @psalm-suppress DeprecatedClass
      */
     private function getTranslator(): array
     {
-        $translator = [
+        return [
             'defaultLocale' => 'nl_NL',
             'translation' => [
                 'nl_NL' => [
@@ -285,27 +282,5 @@ final class BaseProvider
                 ],
             ],
         ];
-
-        $libFiles = glob(TranslationHelper::getTranslationDirectory() . '/[a-z][a-z]_[A-Z][A-Z].php');
-
-        if ($libFiles === false) {
-            throw new RuntimeException();
-        }
-
-        foreach ($libFiles as $file) {
-            if (!is_file($file) || !is_readable($file)) {
-                continue;
-            }
-
-            $locale = pathinfo($file, PATHINFO_FILENAME);
-
-            if (!isset($translator['translation'][$locale])) {
-                $translator['translation'][$locale] = [];
-            }
-
-            $translator['translation'][$locale][] = $file;
-        }
-
-        return $translator;
     }
 }

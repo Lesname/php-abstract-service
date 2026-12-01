@@ -91,15 +91,6 @@
       <code><![CDATA[Pgsql]]></code>
     </MissingExtensionRequirement>
   </file>
-  <file src="src/Factory/Queue/RabbitMqQueueFactory.php">
-    <DeprecatedClass>
-      <code><![CDATA[RabbitMqQueue]]></code>
-      <code><![CDATA[new RabbitMqQueue($connection, $database)]]></code>
-    </DeprecatedClass>
-    <RedundantCondition>
-      <code><![CDATA[assert($database instanceof Connection)]]></code>
-    </RedundantCondition>
-  </file>
   <file src="src/Factory/Symfony/Translator/TranslatorFactory.php">
     <MixedAssignment>
       <code><![CDATA[$file]]></code>
@@ -248,6 +239,7 @@
   </file>
   <file src="src/Permission/Config/ConfigProvider.php">
     <DeprecatedClass>
+      <code><![CDATA[AbstractSubscriptionsPublisherFactory::CONFIG_KEY]]></code>
       <code><![CDATA[AuthorizationConstraint\HasCreatePermissionAuthorization::class]]></code>
       <code><![CDATA[AuthorizationConstraint\HasGrantPermissionAuthorization::class]]></code>
       <code><![CDATA[AuthorizationConstraint\HasGrantPermissionAuthorization::class]]></code>
@@ -279,6 +271,7 @@
   </file>
   <file src="src/Permission/Event/Listener/DbalListener.php">
     <DeprecatedClass>
+      <code><![CDATA[AbstractDbalDelegateListener]]></code>
       <code><![CDATA[Event\GrantedEvent]]></code>
       <code><![CDATA[Event\UpdatedEvent]]></code>
     </DeprecatedClass>

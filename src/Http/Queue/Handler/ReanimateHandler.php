@@ -12,8 +12,8 @@ use Psr\Http\Message\ServerRequestInterface;
 use LesDocumentor\Route\Attribute\DocHttpResponse;
 use LesHttp\Middleware\Route\Handler\RouteHandler;
 use LesHttp\Middleware\Route\Handler\Response\HandleResponse;
-use LesHttp\Middleware\Route\Handler\Response\EmptyHandleResponse;
 use LesAbstractService\Http\Queue\Handler\Parameters\ReanimateParameters;
+use LesHttp\Middleware\Route\Handler\Response\Success\EmptyHandleResponse;
 use LesAbstractService\Http\Resource\Handler\Helper\HydrateParametersHelper;
 
 #[DocInput(ReanimateParameters::class)]

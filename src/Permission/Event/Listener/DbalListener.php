@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace LesAbstractService\Permission\Event\Listener;
 
 use Doctrine\DBAL\Exception;
-use Doctrine\DBAL\Query\QueryBuilder;
 use LesAbstractService\Permission\Event;
-use LesDomain\Event\AbstractAggregateEvent;
 use LesDatabase\Query\Builder\Applier\ChainApplier;
 use LesDomain\Event\Listener\AbstractDbalDelegateListener;
 use LesDatabase\Query\Builder\Applier\Values\InsertValuesApplier;

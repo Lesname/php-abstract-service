@@ -345,9 +345,6 @@ final class WriteCommand extends Command
         return $document;
     }
 
-    /**
-     * @psalm-pure
-     */
     private function isReference(TypeDocument $typeDocument): bool
     {
         $class = $typeDocument->getReference();
@@ -357,7 +354,6 @@ final class WriteCommand extends Command
             (
                 in_array($class, self::SHARED_REFERENCES, true)
                 ||
-                // @phpstan-ignore possiblyImpure.functionCall
                 preg_match('#^([a-z]+\\\\){2,}(Model|Repository)\\\\#i', $class) === 1
             );
     }

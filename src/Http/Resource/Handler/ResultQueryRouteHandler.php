@@ -8,7 +8,7 @@ use Override;
 use LesHttp\Middleware\Route\Handler\Response\HandleResponse;
 use LesDocumentor\Type\Document\Wrapper\Attribute\DocTypeWrapper;
 use LesDocumentor\Type\Document\Wrapper\ResultTypeDocumentWrapper;
-use LesHttp\Middleware\Route\Handler\Response\SuccessHandleResponse;
+use LesHttp\Middleware\Route\Handler\Response\Success\GeneralHandleResponse;
 
 #[DocTypeWrapper(ResultTypeDocumentWrapper::class)]
 final class ResultQueryRouteHandler extends AbstractQueryRouteHandler
@@ -19,7 +19,6 @@ final class ResultQueryRouteHandler extends AbstractQueryRouteHandler
     #[Override]
     protected function makeResponse(mixed $output): HandleResponse
     {
-        // @phpstan-ignore possiblyImpure.new
-        return new SuccessHandleResponse(['result' => $output]);
+        return new GeneralHandleResponse(['result' => $output]);
     }
 }

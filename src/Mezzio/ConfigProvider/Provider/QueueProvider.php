@@ -84,7 +84,6 @@ final class QueueProvider
                 'aliases' => $aliases,
                 'factories' => [
                     DbalQueue::class => ReflectionFactory::class,
-                    RabbitMqQueue::class => RabbitMqQueueFactory::class,
                     PgsqlQueue::class => PgSqlQueueFactory::class,
 
                     Http\Queue\Handler\DeleteHandler::class => ReflectionFactory::class,
