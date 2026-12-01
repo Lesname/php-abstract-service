@@ -129,7 +129,10 @@ final class WriteCommand extends Command
         ];
 
         assert(is_array($document['info']));
-        $document['info']['version'] = md5(json_encode($document, flags: JSON_THROW_ON_ERROR));
+        $document['info']['version'] = hash(
+            'xxh3',
+            json_encode($document, flags: JSON_THROW_ON_ERROR)
+        );
         $json = json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
         file_put_contents($this->fileLocation, $json);
 
@@ -396,7 +399,6 @@ final class WriteCommand extends Command
                 $matches,
             )
         ) {
-            // @phpstan-ignore possiblyImpure.functionCall
             $model = str_replace('\\', '', $matches['model']);
             $part = preg_replace_callback(
                 '/\\\\(.)/',

@@ -1,9 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.0.0-beta19@7e751c06a756fa64dc4c759c09fe4a173afcb433">
-  <file src="src/Cli/Documentor/WriteCommand.php">
-    <MixedArgument>
-      <code><![CDATA[array_last($parts)]]></code>
-    </MixedArgument>
+<files psalm-version="7.24.1@a269933bc8bcd14d304a23c7ecb4a32efe8989c5">
+  <file src="src/Application.php">
+    <TaintedHeader>
+      <code><![CDATA[header($header)]]></code>
+    </TaintedHeader>
+    <TaintedHtml>
+      <code><![CDATA[echo $response->getBody();]]></code>
+    </TaintedHtml>
+    <TaintedTextWithQuotes>
+      <code><![CDATA[echo $response->getBody();]]></code>
+    </TaintedTextWithQuotes>
+  </file>
+  <file src="src/Cli/Documentor/WriteCommandFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($routeDocumentor instanceof RouteDocumentor)]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Cli/Queue/ProcessCommandFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
+      <code><![CDATA[assert($queue instanceof Queue)]]></code>
+    </RedundantCondition>
   </file>
   <file src="src/Config/Provider/BaseConfigProvider.php">
     <DeprecatedClass>
@@ -69,16 +86,27 @@
       <code><![CDATA[$dependency]]></code>
     </MixedAssignment>
   </file>
+  <file src="src/Factory/Queue/PgsqlQueueFactory.php">
+    <MissingExtensionRequirement>
+      <code><![CDATA[Pgsql]]></code>
+    </MissingExtensionRequirement>
+  </file>
   <file src="src/Factory/Queue/RabbitMqQueueFactory.php">
     <DeprecatedClass>
       <code><![CDATA[RabbitMqQueue]]></code>
       <code><![CDATA[new RabbitMqQueue($connection, $database)]]></code>
     </DeprecatedClass>
+    <RedundantCondition>
+      <code><![CDATA[assert($database instanceof Connection)]]></code>
+    </RedundantCondition>
   </file>
   <file src="src/Factory/Symfony/Translator/TranslatorFactory.php">
     <MixedAssignment>
       <code><![CDATA[$file]]></code>
     </MixedAssignment>
+    <RedundantCondition>
+      <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
+    </RedundantCondition>
   </file>
   <file src="src/Http/Resource/ConditionConstraint/ExistsConditionConstraint.php">
     <MixedAssignment>
@@ -95,70 +123,23 @@
       <code><![CDATA[$proxy['method']]]></code>
     </MixedMethodCall>
   </file>
-  <file src="src/Http/Resource/Handler/CreateEventRouteHandler.php">
-    <NoInterfaceProperties>
-      <code><![CDATA[$event->id]]></code>
-    </NoInterfaceProperties>
-  </file>
-  <file src="src/Http/Route/RpcRouteBuilder.php">
-    <InvalidTemplateParam>
-      <code><![CDATA[?string]]></code>
-      <code><![CDATA[mixed]]></code>
-    </InvalidTemplateParam>
-    <LessSpecificReturnStatement>
-      <code><![CDATA[clone ($this, ['extraOptions' => $this->extraOptions + [$key => $value]])]]></code>
-      <code><![CDATA[clone ($this, ['validator' => $validator])]]></code>
-      <code><![CDATA[clone(
-            $this,
-            [
-                'resourceRepository' => $resourceRepository,
-                'proxyClass' => $resourceRepository,
-            ],
-        )]]></code>
-      <code><![CDATA[clone(
-            $this,
-            ['authorizations' => $authorizations],
-        )]]></code>
-      <code><![CDATA[clone(
-            $this,
-            ['conditions' => $conditions],
-        )]]></code>
-      <code><![CDATA[clone($this, ['input' => $input])]]></code>
-      <code><![CDATA[clone($this, ['proxyClass' => $proxyClass])]]></code>
-    </LessSpecificReturnStatement>
-    <MoreSpecificReturnType>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-    </MoreSpecificReturnType>
-    <UndefinedDocblockClass>
-      <code><![CDATA[?string]]></code>
-    </UndefinedDocblockClass>
-  </file>
-  <file src="src/Mezzio/ConfigProvider/Provider/QueueProvider.php">
-    <LessSpecificReturnStatement>
-      <code><![CDATA[clone (
-            $this,
-            ['useQueue' => $queue],
-        )]]></code>
-      <code><![CDATA[clone (
-            $this,
-            ['useRpcRouteBuilder' => $rpcRouteBuilder],
-        )]]></code>
-    </LessSpecificReturnStatement>
-    <MoreSpecificReturnType>
-      <code><![CDATA[QueueProvider]]></code>
-      <code><![CDATA[QueueProvider]]></code>
-    </MoreSpecificReturnType>
+  <file src="src/Http/Resource/Handler/CreateEventRouteHandlerFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($clock instanceof Clock)]]></code>
+      <code><![CDATA[assert($hydrator instanceof Hydrator)]]></code>
+      <code><![CDATA[assert($identifierGenerator instanceof IdentifierGenerator)]]></code>
+      <code><![CDATA[assert($store instanceof Store)]]></code>
+    </RedundantCondition>
   </file>
   <file src="src/Mezzio/ConfigProvider/Provider/QueueRoutesProvider.php">
     <DeprecatedClass>
       <code><![CDATA[HasGrantPermissionAuthorization::class]]></code>
     </DeprecatedClass>
+  </file>
+  <file src="src/Mezzio/Listener/ErrorHandlerDelegatorFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
+    </RedundantCondition>
   </file>
   <file src="src/Middleware/Authorization/Constraint/Account/AbstractAccountAuthorizationConstraint.php">
     <DeprecatedClass>
@@ -214,6 +195,19 @@
     <DeprecatedInterface>
       <code><![CDATA[private]]></code>
     </DeprecatedInterface>
+    <RedundantCondition>
+      <code><![CDATA[assert(is_string($identity))]]></code>
+    </RedundantCondition>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$input->getOption('all')]]></code>
+      <code><![CDATA[$input->getOption('all')]]></code>
+      <code><![CDATA[$input->getOption('all')]]></code>
+      <code><![CDATA[$input->getOption('all')]]></code>
+      <code><![CDATA[$input->getOption('create')]]></code>
+      <code><![CDATA[$input->getOption('grant')]]></code>
+      <code><![CDATA[$input->getOption('read')]]></code>
+      <code><![CDATA[$input->getOption('update')]]></code>
+    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Permission/Cli/UpdateCommand.php">
     <DeprecatedClass>
@@ -238,6 +232,19 @@
     <DeprecatedInterface>
       <code><![CDATA[private]]></code>
     </DeprecatedInterface>
+    <RedundantCondition>
+      <code><![CDATA[assert(is_string($identity))]]></code>
+    </RedundantCondition>
+    <RiskyTruthyFalsyComparison>
+      <code><![CDATA[$input->getOption('all')]]></code>
+      <code><![CDATA[$input->getOption('all')]]></code>
+      <code><![CDATA[$input->getOption('all')]]></code>
+      <code><![CDATA[$input->getOption('all')]]></code>
+      <code><![CDATA[$input->getOption('create')]]></code>
+      <code><![CDATA[$input->getOption('grant')]]></code>
+      <code><![CDATA[$input->getOption('read')]]></code>
+      <code><![CDATA[$input->getOption('update')]]></code>
+    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Permission/Config/ConfigProvider.php">
     <DeprecatedClass>
@@ -269,10 +276,6 @@
     <DeprecatedClass>
       <code><![CDATA[public]]></code>
     </DeprecatedClass>
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[GrantedEvent]]></code>
-      <code><![CDATA[GrantedEvent]]></code>
-    </PropertyNotSetInConstructor>
   </file>
   <file src="src/Permission/Event/Listener/DbalListener.php">
     <DeprecatedClass>
@@ -284,10 +287,6 @@
     <DeprecatedClass>
       <code><![CDATA[public]]></code>
     </DeprecatedClass>
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[UpdatedEvent]]></code>
-      <code><![CDATA[UpdatedEvent]]></code>
-    </PropertyNotSetInConstructor>
   </file>
   <file src="src/Permission/Http/AuthorizationConstraint/AbstractPermissionAuthorization.php">
     <DeprecatedClass>
@@ -343,6 +342,8 @@
   </file>
   <file src="src/Permission/Repository/DbalPermissionsRepository.php">
     <DeprecatedClass>
+      <code><![CDATA[$this->getResourceFromBuilder($builder)]]></code>
+      <code><![CDATA[$this->getResourceSetFromBuilder($builder)]]></code>
       <code><![CDATA[DbalPermissionsRepository]]></code>
       <code><![CDATA[Flags]]></code>
       <code><![CDATA[NoPermissionWithId::class]]></code>
@@ -364,6 +365,10 @@
             $hydrator,
         )]]></code>
     </DeprecatedClass>
+    <RedundantCondition>
+      <code><![CDATA[assert($connection instanceof Connection)]]></code>
+      <code><![CDATA[assert($hydrator instanceof Hydrator)]]></code>
+    </RedundantCondition>
   </file>
   <file src="src/Permission/Repository/Exception/NoPermissionWithIdentity.php">
     <DeprecatedInterface>
