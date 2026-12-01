@@ -8,8 +8,9 @@ use Throwable;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated use ServiceException
  */
 interface AbstractServiceException extends Throwable
 {
-
 }
