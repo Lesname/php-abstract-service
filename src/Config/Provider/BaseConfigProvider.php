@@ -12,25 +12,18 @@ use LesAbstractService\Clock\ActiveClock;
 use LesAbstractService\Cli\Queue\QuitCommand;
 use LesAbstractService\Cli\Cache\ClearCommand;
 use LesAbstractService\Cli\Queue\ProcessCommand;
-use Laminas\Stratigility\Middleware\ErrorHandler;
 use LesAbstractService\Cli\Service\UpdateCommand;
 use LesAbstractService\Cli\Service\CleanUpCommand;
 use LesAbstractService\Cli\Queue\ReanimateCommand;
 use LesAbstractService\Cli\Documentor\WriteCommand;
 use LesAbstractService\Factory\Logger\MonologFactory;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use LesAbstractService\Container\Mail\SenderContainer;
 use LesAbstractService\Cli\Queue\ProcessCommandFactory;
-use LesAbstractService\Container\Mail\TemplateContainer;
 use LesAbstractService\Cli\Queue\CountProcessingCommand;
 use LesAbstractService\Cli\Queue\CountProcessableCommand;
 use LesAbstractService\Cli\Documentor\WriteCommandFactory;
 use LesAbstractService\Factory\Container\ReflectionFactory;
-use LesAbstractService\Container\Mail\SenderContainerFactory;
-use LesAbstractService\Container\Mail\TemplateContainerFactory;
 use LesAbstractService\Factory\Symfony\Translator\TranslatorFactory;
-use LesAbstractService\Mezzio\Listener\ErrorHandlerDelegatorFactory;
-use LesAbstractService\Factory\Logger\RollbarMonologDelegatorFactory;
 use LesAbstractService\Http\Resource\Handler\CreateEventRouteHandler;
 use LesAbstractService\Http\Resource\Handler\UpdateEventRouteHandler;
 use LesAbstractService\Http\Resource\Handler\ResultQueryRouteHandler;
@@ -38,9 +31,6 @@ use LesAbstractService\Http\Resource\Handler\ResultsQueryRouteHandler;
 use LesAbstractService\Http\Resource\Handler\CreateEventRouteHandlerFactory;
 use LesAbstractService\Http\Resource\ConditionConstraint\ExistsConditionConstraint;
 use LesAbstractService\Http\Resource\ConditionConstraint\VersionConditionConstraint;
-use LesAbstractService\Middleware\Authorization\Constraint\Account\AnyAccountAuthorizationConstraint;
-use LesAbstractService\Middleware\Authorization\Constraint\Producer\AnyProducerAuthorizationConstraint;
-use LesAbstractService\Middleware\Authorization\Constraint\Consumer\AnyConsumerAuthorizationConstraint;
 
 final class BaseConfigProvider
 {
@@ -67,33 +57,11 @@ final class BaseConfigProvider
 
                     Clock::class => ActiveClock::class,
                 ],
-                'delegators' => [
-                    ErrorHandler::class => [
-                        // @phpstan-ignore classConstant.deprecatedClass
-                        ErrorHandlerDelegatorFactory::class,
-                    ],
-                    Logger::class => [
-                        // @phpstan-ignore classConstant.deprecatedClass
-                        RollbarMonologDelegatorFactory::class,
-                    ],
-                ],
                 'invokables' => [
-                    // @phpstan-ignore-next-line
-                    AnyAccountAuthorizationConstraint::class => AnyAccountAuthorizationConstraint::class,
-                    // @phpstan-ignore-next-line
-                    AnyConsumerAuthorizationConstraint::class => AnyConsumerAuthorizationConstraint::class,
-                    // @phpstan-ignore-next-line
-                    AnyProducerAuthorizationConstraint::class => AnyProducerAuthorizationConstraint::class,
-
                     ActiveClock::class => ActiveClock::class,
                 ],
                 'factories' => [
                     Application::class => ReflectionFactory::class,
-
-                    // @phpstan-ignore-next-line
-                    TemplateContainer::class => TemplateContainerFactory::class,
-                    // @phpstan-ignore-next-line
-                    SenderContainer::class => SenderContainerFactory::class,
 
                     CreateEventRouteHandler::class => CreateEventRouteHandlerFactory::class,
                     UpdateEventRouteHandler::class => ReflectionFactory::class,
