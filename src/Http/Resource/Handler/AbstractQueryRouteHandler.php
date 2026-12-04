@@ -71,7 +71,7 @@ abstract class AbstractQueryRouteHandler implements RouteHandler
      */
     protected function callProxy(ServerRequestInterface $request, Route $route): mixed
     {
-        $proxy = $route->getOption('proxy');
+        $proxy = $route->getOptions()->get('proxy');
 
         assert(is_array($proxy));
         assert(is_string($proxy['class']));

@@ -74,7 +74,7 @@ abstract class AbstractEventRouteHandler implements RouteHandler
      */
     protected function getEventClass(ServerRequestInterface $request, Route $route): string
     {
-        $event = $route->getOption('event');
+        $event = $route->getOptions()->get('event');
 
         if (!is_string($event) || !is_subclass_of($event, Event::class)) {
             throw new RuntimeException();

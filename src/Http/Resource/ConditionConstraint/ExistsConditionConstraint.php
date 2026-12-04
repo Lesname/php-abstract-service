@@ -65,7 +65,7 @@ final class ExistsConditionConstraint implements ConditionConstraint
             throw new RuntimeException();
         }
 
-        $resourceRepository = $route->getOption('resourceRepository');
+        $resourceRepository = $route->getOptions()->get('resourceRepository');
         assert(is_string($resourceRepository));
 
         $resourceRepository = $this->container->get($resourceRepository);
