@@ -364,7 +364,6 @@ final class WriteCommand extends Command
     private function getReferenceName(string $class): string
     {
         if (
-            // @phpstan-ignore possiblyImpure.functionCall
             preg_match(
                 '/^[a-zA-Z]+\\\\(?<concept>[a-zA-Z]+(\\\\[a-zA-Z]+)*)\\\\Model\\\\(?<part>[a-zA-Z]+(\\\\[a-zA-Z]+)*)$/',
                 $class,
@@ -388,7 +387,6 @@ final class WriteCommand extends Command
         }
 
         if (
-            // @phpstan-ignore possiblyImpure.functionCall
             preg_match(
                 '/^[a-zA-Z]+\\\\(?<model>[a-zA-Z]+(\\\\[a-zA-Z]+)*)\\\\Repository\\\\[a-zA-Z]+\\\\(?<part>[a-zA-Z]+(\\\\[a-zA-Z]+)*)$/',
                 $class,
