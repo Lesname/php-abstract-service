@@ -7,7 +7,7 @@ namespace LesAbstractService\Middleware\Throttle;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\By;
 
 /**
- * @todo move to LesHttp
+ * @deprecated
  */
 final class ThrottleBuilder
 {
