@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.24.1@a269933bc8bcd14d304a23c7ecb4a32efe8989c5">
+<files psalm-version="7.27.0@9f975e58b1bce903057056221368dbe6dcf63e19">
   <file src="src/Application.php">
     <TaintedHeader>
       <code><![CDATA[header($header)]]></code>
@@ -21,6 +21,38 @@
       <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
       <code><![CDATA[assert($queue instanceof Queue)]]></code>
     </RedundantCondition>
+  </file>
+  <file src="src/Clock/AbstractClock.php">
+    <DeprecatedInterface>
+      <code><![CDATA[AbstractClock]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Clock/ActiveClock.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractClock]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[ActiveClock]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Clock/StaticClock.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractClock]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[StaticClock]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Config/Provider/BaseConfigProvider.php">
+    <DeprecatedClass>
+      <code><![CDATA[ActiveClock::class]]></code>
+      <code><![CDATA[ActiveClock::class]]></code>
+      <code><![CDATA[ActiveClock::class]]></code>
+      <code><![CDATA[CleanUpCommand::class]]></code>
+      <code><![CDATA[CleanUpCommand::class]]></code>
+      <code><![CDATA[UpdateCommand::class]]></code>
+      <code><![CDATA[UpdateCommand::class]]></code>
+    </DeprecatedClass>
   </file>
   <file src="src/Config/Provider/ConfigProviderMerger.php">
     <MixedAssignment>
@@ -63,10 +95,20 @@
       <code><![CDATA[$resourceRepository]]></code>
     </MixedAssignment>
   </file>
+  <file src="src/Http/Resource/Handler/AbstractEventRouteHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[private]]></code>
+    </DeprecatedInterface>
+  </file>
   <file src="src/Http/Resource/Handler/AbstractQueryRouteHandler.php">
     <MixedMethodCall>
       <code><![CDATA[$proxy['method']]]></code>
     </MixedMethodCall>
+  </file>
+  <file src="src/Http/Resource/Handler/CreateEventRouteHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Clock]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Http/Resource/Handler/CreateEventRouteHandlerFactory.php">
     <RedundantCondition>
@@ -75,5 +117,12 @@
       <code><![CDATA[assert($identifierGenerator instanceof IdentifierGenerator)]]></code>
       <code><![CDATA[assert($store instanceof Store)]]></code>
     </RedundantCondition>
+  </file>
+  <file src="src/Middleware/Throttle/ThrottleBuilder.php">
+    <DeprecatedClass>
+      <code><![CDATA[?By]]></code>
+      <code><![CDATA[?By]]></code>
+      <code><![CDATA[iterable<int, array{action: string | null, by: By | null, duration: int, points: int}>]]></code>
+    </DeprecatedClass>
   </file>
 </files>

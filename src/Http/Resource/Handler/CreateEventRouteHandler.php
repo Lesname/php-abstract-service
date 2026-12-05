@@ -32,6 +32,7 @@ final class CreateEventRouteHandler extends AbstractEventRouteHandler
         private readonly string $projectName,
         Hydrator $hydrator,
         Store $store,
+        // @phpstan-ignore-next-line
         Clock $clock,
     ) {
         parent::__construct($hydrator, $store, $clock);

@@ -55,9 +55,11 @@ final class BaseConfigProvider
                 'aliases' => [
                     LoggerInterface::class => Logger::class,
 
+                    // @phpstan-ignore-next-line
                     Clock::class => ActiveClock::class,
                 ],
                 'invokables' => [
+                    // @phpstan-ignore-next-line
                     ActiveClock::class => ActiveClock::class,
                 ],
                 'factories' => [
@@ -76,7 +78,9 @@ final class BaseConfigProvider
 
                     WriteCommand::class => WriteCommandFactory::class,
 
+                    // @phpstan-ignore-next-line
                     CleanUpCommand::class => ReflectionFactory::class,
+                    // @phpstan-ignore-next-line
                     UpdateCommand::class => ReflectionFactory::class,
 
                     Logger::class => MonologFactory::class,
@@ -96,7 +100,9 @@ final class BaseConfigProvider
 
                     'documentor.write' => WriteCommand::class,
 
+                    // @phpstan-ignore-next-line
                     'service.update' => UpdateCommand::class,
+                    // @phpstan-ignore-next-line
                     'service.cleanUp' => CleanUpCommand::class,
 
                     'queue.countProcessable' => CountProcessableCommand::class,
