@@ -8,7 +8,7 @@ use Override;
 use LesValueObject\Number\Int\Date\Timestamp;
 
 /**
- * @psalm-mutable
+ * @deprecated
  */
 abstract class AbstractClock implements Clock
 {
