@@ -15,14 +15,14 @@
     "lesname/domain": "^0.8.0",
     "lesname/validator": "^0.7.0",
     "lesname/queue": "^0.10.0",
-    "lesname/http": "^0.10.0",
+    "lesname/http": "^0.10.1",
     "lesname/value-object": "^0.8.0",
     "lesname/token": "^0.5.0",
 
     "laminas/laminas-stratigility": "^4.3.1",
 
     "monolog/monolog": "^3.0.0",
-    "rollbar/rollbar": "~4.0",
+    "rollbar/rollbar": "^4.0.0",
 
     "symfony/console": "^8.0.0",
 
