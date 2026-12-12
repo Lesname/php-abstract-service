@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.27.0@9f975e58b1bce903057056221368dbe6dcf63e19">
+<files psalm-version="7.37.0@20400b2bfdfab20a164faa9c6d1a513786d530b9">
   <file src="src/Application.php">
     <TaintedHeader>
       <code><![CDATA[header($header)]]></code>
@@ -78,22 +78,9 @@
     </MixedAssignment>
   </file>
   <file src="src/Factory/Symfony/Translator/TranslatorFactory.php">
-    <MixedAssignment>
-      <code><![CDATA[$file]]></code>
-    </MixedAssignment>
     <RedundantCondition>
       <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
     </RedundantCondition>
-  </file>
-  <file src="src/Http/Resource/ConditionConstraint/ExistsConditionConstraint.php">
-    <MixedAssignment>
-      <code><![CDATA[$resourceRepository]]></code>
-    </MixedAssignment>
-  </file>
-  <file src="src/Http/Resource/ConditionConstraint/VersionConditionConstraint.php">
-    <MixedAssignment>
-      <code><![CDATA[$resourceRepository]]></code>
-    </MixedAssignment>
   </file>
   <file src="src/Http/Resource/Handler/AbstractEventRouteHandler.php">
     <DeprecatedInterface>
