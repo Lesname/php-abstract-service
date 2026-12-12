@@ -8,8 +8,6 @@ final class ConfigProviderMerger
 {
     /**
      * @param array<callable(): array<mixed>> $providers
-     *
-     * @psalm-pure
      */
     public function __construct(private readonly array $providers)
     {}
@@ -39,8 +37,6 @@ final class ConfigProviderMerger
      * @param array<mixed> $right
      *
      * @return array<mixed>
-     *
-     * @psalm-mutation-free
      */
     private function mergeArray(array $left, array $right): array
     {

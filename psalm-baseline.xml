@@ -1,56 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.0.0-beta19@7e751c06a756fa64dc4c759c09fe4a173afcb433">
-  <file src="src/Cli/Documentor/WriteCommand.php">
-    <MixedArgument>
-      <code><![CDATA[array_last($parts)]]></code>
-    </MixedArgument>
+<files psalm-version="7.37.0@20400b2bfdfab20a164faa9c6d1a513786d530b9">
+  <file src="src/Application.php">
+    <TaintedHeader>
+      <code><![CDATA[header($header)]]></code>
+    </TaintedHeader>
+    <TaintedHtml>
+      <code><![CDATA[echo $response->getBody();]]></code>
+    </TaintedHtml>
+    <TaintedTextWithQuotes>
+      <code><![CDATA[echo $response->getBody();]]></code>
+    </TaintedTextWithQuotes>
+  </file>
+  <file src="src/Cli/Documentor/WriteCommandFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($routeDocumentor instanceof RouteDocumentor)]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Cli/Queue/ProcessCommandFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
+      <code><![CDATA[assert($queue instanceof Queue)]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Clock/AbstractClock.php">
+    <DeprecatedInterface>
+      <code><![CDATA[AbstractClock]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Clock/ActiveClock.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractClock]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[ActiveClock]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Clock/StaticClock.php">
+    <DeprecatedClass>
+      <code><![CDATA[AbstractClock]]></code>
+    </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[StaticClock]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Config/Provider/BaseConfigProvider.php">
     <DeprecatedClass>
-      <code><![CDATA[AnyAccountAuthorizationConstraint::class]]></code>
-      <code><![CDATA[AnyAccountAuthorizationConstraint::class]]></code>
-      <code><![CDATA[AnyConsumerAuthorizationConstraint::class]]></code>
-      <code><![CDATA[AnyConsumerAuthorizationConstraint::class]]></code>
-      <code><![CDATA[AnyProducerAuthorizationConstraint::class]]></code>
-      <code><![CDATA[AnyProducerAuthorizationConstraint::class]]></code>
-      <code><![CDATA[ErrorHandlerDelegatorFactory::class]]></code>
-      <code><![CDATA[RollbarMonologDelegatorFactory::class]]></code>
-      <code><![CDATA[SenderContainer::class]]></code>
-      <code><![CDATA[SenderContainerFactory::class]]></code>
-      <code><![CDATA[TemplateContainer::class]]></code>
-      <code><![CDATA[TemplateContainerFactory::class]]></code>
+      <code><![CDATA[ActiveClock::class]]></code>
+      <code><![CDATA[ActiveClock::class]]></code>
+      <code><![CDATA[ActiveClock::class]]></code>
+      <code><![CDATA[CleanUpCommand::class]]></code>
+      <code><![CDATA[CleanUpCommand::class]]></code>
+      <code><![CDATA[UpdateCommand::class]]></code>
+      <code><![CDATA[UpdateCommand::class]]></code>
     </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[Clock::class]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Config/Provider/ConfigProviderMerger.php">
     <MixedAssignment>
       <code><![CDATA[$left[$key]]]></code>
       <code><![CDATA[$left[]]]></code>
       <code><![CDATA[$value]]></code>
-    </MixedAssignment>
-  </file>
-  <file src="src/Container/Mail/SenderContainer.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractReferenceContainer]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Container/Mail/SenderContainerFactory.php">
-    <DeprecatedClass>
-      <code><![CDATA[SenderContainer]]></code>
-      <code><![CDATA[new SenderContainer($senders)]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Container/Mail/TemplateContainer.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractReferenceContainer]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Container/Mail/TemplateContainerFactory.php">
-    <DeprecatedClass>
-      <code><![CDATA[TemplateContainer]]></code>
-      <code><![CDATA[new TemplateContainer($mappedTemplates)]]></code>
-    </DeprecatedClass>
-    <MixedAssignment>
-      <code><![CDATA[$reference]]></code>
     </MixedAssignment>
   </file>
   <file src="src/Factory/Container/Exception/FailedParameter.php">
@@ -69,313 +80,45 @@
       <code><![CDATA[$dependency]]></code>
     </MixedAssignment>
   </file>
-  <file src="src/Factory/Queue/RabbitMqQueueFactory.php">
-    <DeprecatedClass>
-      <code><![CDATA[RabbitMqQueue]]></code>
-      <code><![CDATA[new RabbitMqQueue($connection, $database)]]></code>
-    </DeprecatedClass>
-  </file>
   <file src="src/Factory/Symfony/Translator/TranslatorFactory.php">
-    <MixedAssignment>
-      <code><![CDATA[$file]]></code>
-    </MixedAssignment>
+    <RedundantCondition>
+      <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
+    </RedundantCondition>
   </file>
-  <file src="src/Http/Resource/ConditionConstraint/ExistsConditionConstraint.php">
-    <MixedAssignment>
-      <code><![CDATA[$resourceRepository]]></code>
-    </MixedAssignment>
-  </file>
-  <file src="src/Http/Resource/ConditionConstraint/VersionConditionConstraint.php">
-    <MixedAssignment>
-      <code><![CDATA[$resourceRepository]]></code>
-    </MixedAssignment>
+  <file src="src/Http/Resource/Handler/AbstractEventRouteHandler.php">
+    <DeprecatedInterface>
+      <code><![CDATA[private]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Http/Resource/Handler/AbstractQueryRouteHandler.php">
+    <MixedAssignment>
+      <code><![CDATA[$value]]></code>
+    </MixedAssignment>
     <MixedMethodCall>
       <code><![CDATA[$proxy['method']]]></code>
     </MixedMethodCall>
   </file>
   <file src="src/Http/Resource/Handler/CreateEventRouteHandler.php">
-    <NoInterfaceProperties>
-      <code><![CDATA[$event->id]]></code>
-    </NoInterfaceProperties>
-  </file>
-  <file src="src/Http/Route/RpcRouteBuilder.php">
-    <InvalidTemplateParam>
-      <code><![CDATA[?string]]></code>
-      <code><![CDATA[mixed]]></code>
-    </InvalidTemplateParam>
-    <LessSpecificReturnStatement>
-      <code><![CDATA[clone ($this, ['extraOptions' => $this->extraOptions + [$key => $value]])]]></code>
-      <code><![CDATA[clone ($this, ['validator' => $validator])]]></code>
-      <code><![CDATA[clone(
-            $this,
-            [
-                'resourceRepository' => $resourceRepository,
-                'proxyClass' => $resourceRepository,
-            ],
-        )]]></code>
-      <code><![CDATA[clone(
-            $this,
-            ['authorizations' => $authorizations],
-        )]]></code>
-      <code><![CDATA[clone(
-            $this,
-            ['conditions' => $conditions],
-        )]]></code>
-      <code><![CDATA[clone($this, ['input' => $input])]]></code>
-      <code><![CDATA[clone($this, ['proxyClass' => $proxyClass])]]></code>
-    </LessSpecificReturnStatement>
-    <MoreSpecificReturnType>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-      <code><![CDATA[self]]></code>
-    </MoreSpecificReturnType>
-    <UndefinedDocblockClass>
-      <code><![CDATA[?string]]></code>
-    </UndefinedDocblockClass>
-  </file>
-  <file src="src/Mezzio/ConfigProvider/Provider/QueueProvider.php">
-    <LessSpecificReturnStatement>
-      <code><![CDATA[clone (
-            $this,
-            ['useQueue' => $queue],
-        )]]></code>
-      <code><![CDATA[clone (
-            $this,
-            ['useRpcRouteBuilder' => $rpcRouteBuilder],
-        )]]></code>
-    </LessSpecificReturnStatement>
-    <MoreSpecificReturnType>
-      <code><![CDATA[QueueProvider]]></code>
-      <code><![CDATA[QueueProvider]]></code>
-    </MoreSpecificReturnType>
-  </file>
-  <file src="src/Mezzio/ConfigProvider/Provider/QueueRoutesProvider.php">
-    <DeprecatedClass>
-      <code><![CDATA[HasGrantPermissionAuthorization::class]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Middleware/Authorization/Constraint/Account/AbstractAccountAuthorizationConstraint.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractTypeAuthorizationConstraint]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Middleware/Authorization/Constraint/Account/AnyAccountAuthorizationConstraint.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractAccountAuthorizationConstraint]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Middleware/Authorization/Constraint/Consumer/AbstractConsumerAuthorizationConstraint.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractTypeAuthorizationConstraint]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Middleware/Authorization/Constraint/Consumer/AnyConsumerAuthorizationConstraint.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractConsumerAuthorizationConstraint]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Middleware/Authorization/Constraint/Producer/AbstractProducerAuthorizationConstraint.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractTypeAuthorizationConstraint]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Middleware/Authorization/Constraint/Producer/AnyProducerAuthorizationConstraint.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractProducerAuthorizationConstraint]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Permission/Cli/GrantCommand.php">
-    <DeprecatedClass>
-      <code><![CDATA[new Flags(
-                        $input->getOption('all') || $input->getOption('grant'),
-                        $input->getOption('all') || $input->getOption('read'),
-                        $input->getOption('all') || $input->getOption('create'),
-                        $input->getOption('all') || $input->getOption('update'),
-                    )]]></code>
-      <code><![CDATA[new GrantedEvent(
-                    $id,
-                    $identity,
-                    new Flags(
-                        $input->getOption('all') || $input->getOption('grant'),
-                        $input->getOption('all') || $input->getOption('read'),
-                        $input->getOption('all') || $input->getOption('create'),
-                        $input->getOption('all') || $input->getOption('update'),
-                    ),
-                    $this->clock->milliTimestamp(),
-                    Headers::forCli('permission.grant'),
-                )]]></code>
-    </DeprecatedClass>
     <DeprecatedInterface>
-      <code><![CDATA[private]]></code>
+      <code><![CDATA[Clock]]></code>
     </DeprecatedInterface>
   </file>
-  <file src="src/Permission/Cli/UpdateCommand.php">
-    <DeprecatedClass>
-      <code><![CDATA[new Flags(
-                        $input->getOption('all') || $input->getOption('grant'),
-                        $input->getOption('all') || $input->getOption('read'),
-                        $input->getOption('all') || $input->getOption('create'),
-                        $input->getOption('all') || $input->getOption('update'),
-                    )]]></code>
-      <code><![CDATA[new UpdatedEvent(
-                    $permissions->id,
-                    new Flags(
-                        $input->getOption('all') || $input->getOption('grant'),
-                        $input->getOption('all') || $input->getOption('read'),
-                        $input->getOption('all') || $input->getOption('create'),
-                        $input->getOption('all') || $input->getOption('update'),
-                    ),
-                    $this->clock->milliTimestamp(),
-                    Headers::forCli('permission.update'),
-                )]]></code>
-    </DeprecatedClass>
+  <file src="src/Http/Resource/Handler/CreateEventRouteHandlerFactory.php">
     <DeprecatedInterface>
-      <code><![CDATA[private]]></code>
+      <code><![CDATA[Clock::class]]></code>
     </DeprecatedInterface>
+    <RedundantCondition>
+      <code><![CDATA[assert($clock instanceof Clock)]]></code>
+      <code><![CDATA[assert($hydrator instanceof Hydrator)]]></code>
+      <code><![CDATA[assert($identifierGenerator instanceof IdentifierGenerator)]]></code>
+      <code><![CDATA[assert($store instanceof Store)]]></code>
+    </RedundantCondition>
   </file>
-  <file src="src/Permission/Config/ConfigProvider.php">
+  <file src="src/Middleware/Throttle/ThrottleBuilder.php">
     <DeprecatedClass>
-      <code><![CDATA[AuthorizationConstraint\HasCreatePermissionAuthorization::class]]></code>
-      <code><![CDATA[AuthorizationConstraint\HasGrantPermissionAuthorization::class]]></code>
-      <code><![CDATA[AuthorizationConstraint\HasGrantPermissionAuthorization::class]]></code>
-      <code><![CDATA[AuthorizationConstraint\HasReadPermissionAuthorization::class]]></code>
-      <code><![CDATA[AuthorizationConstraint\HasUpdatePermissionAuthorization::class]]></code>
-      <code><![CDATA[Cli\GrantCommand::class]]></code>
-      <code><![CDATA[Cli\GrantCommand::class]]></code>
-      <code><![CDATA[Cli\UpdateCommand::class]]></code>
-      <code><![CDATA[Cli\UpdateCommand::class]]></code>
-      <code><![CDATA[Condition\HasNoPermissionsCondition::class]]></code>
-      <code><![CDATA[Condition\HasNoPermissionsCondition::class]]></code>
-      <code><![CDATA[Condition\HasPermissionsCondition::class]]></code>
-      <code><![CDATA[Condition\HasPermissionsCondition::class]]></code>
-      <code><![CDATA[Event\GrantedEvent::class]]></code>
-      <code><![CDATA[Event\GrantedEvent::class]]></code>
-      <code><![CDATA[Event\Listener\DbalListener::class]]></code>
-      <code><![CDATA[Event\Listener\DbalListener::class]]></code>
-      <code><![CDATA[Event\UpdatedEvent::class]]></code>
-      <code><![CDATA[Event\UpdatedEvent::class]]></code>
-      <code><![CDATA[Repository\DbalPermissionsRepository::class]]></code>
-      <code><![CDATA[Repository\DbalPermissionsRepository::class]]></code>
-      <code><![CDATA[Repository\DbalPermissionsRepositoryFactory::class]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Permission/Event/GrantedEvent.php">
-    <DeprecatedClass>
-      <code><![CDATA[public]]></code>
-    </DeprecatedClass>
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[GrantedEvent]]></code>
-      <code><![CDATA[GrantedEvent]]></code>
-    </PropertyNotSetInConstructor>
-  </file>
-  <file src="src/Permission/Event/Listener/DbalListener.php">
-    <DeprecatedClass>
-      <code><![CDATA[Event\GrantedEvent]]></code>
-      <code><![CDATA[Event\UpdatedEvent]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Permission/Event/UpdatedEvent.php">
-    <DeprecatedClass>
-      <code><![CDATA[public]]></code>
-    </DeprecatedClass>
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[UpdatedEvent]]></code>
-      <code><![CDATA[UpdatedEvent]]></code>
-    </PropertyNotSetInConstructor>
-  </file>
-  <file src="src/Permission/Http/AuthorizationConstraint/AbstractPermissionAuthorization.php">
-    <DeprecatedClass>
-      <code><![CDATA[Permission]]></code>
-    </DeprecatedClass>
-    <DeprecatedInterface>
-      <code><![CDATA[private]]></code>
-    </DeprecatedInterface>
-  </file>
-  <file src="src/Permission/Http/AuthorizationConstraint/HasCreatePermissionAuthorization.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractPermissionAuthorization]]></code>
-      <code><![CDATA[Permission]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Permission/Http/AuthorizationConstraint/HasGrantPermissionAuthorization.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractPermissionAuthorization]]></code>
-      <code><![CDATA[Permission]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Permission/Http/AuthorizationConstraint/HasReadPermissionAuthorization.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractPermissionAuthorization]]></code>
-      <code><![CDATA[Permission]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Permission/Http/AuthorizationConstraint/HasUpdatePermissionAuthorization.php">
-    <DeprecatedClass>
-      <code><![CDATA[AbstractPermissionAuthorization]]></code>
-      <code><![CDATA[Permission]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Permission/Http/Condition/HasNoPermissionsCondition.php">
-    <DeprecatedInterface>
-      <code><![CDATA[private]]></code>
-    </DeprecatedInterface>
-  </file>
-  <file src="src/Permission/Http/Condition/HasPermissionsCondition.php">
-    <DeprecatedInterface>
-      <code><![CDATA[private]]></code>
-    </DeprecatedInterface>
-  </file>
-  <file src="src/Permission/Model/Attributes.php">
-    <DeprecatedClass>
-      <code><![CDATA[public]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Permission/Model/Permission.php">
-    <DeprecatedClass>
-      <code><![CDATA[public]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Permission/Repository/DbalPermissionsRepository.php">
-    <DeprecatedClass>
-      <code><![CDATA[DbalPermissionsRepository]]></code>
-      <code><![CDATA[Flags]]></code>
-      <code><![CDATA[NoPermissionWithId::class]]></code>
-      <code><![CDATA[Permission]]></code>
-      <code><![CDATA[Permission::class]]></code>
-      <code><![CDATA[new NoPermissionWithIdentity($identity)]]></code>
-      <code><![CDATA[new PermissionApplier($this->serviceName)]]></code>
-    </DeprecatedClass>
-    <DeprecatedInterface>
-      <code><![CDATA[DbalPermissionsRepository]]></code>
-    </DeprecatedInterface>
-  </file>
-  <file src="src/Permission/Repository/DbalPermissionsRepositoryFactory.php">
-    <DeprecatedClass>
-      <code><![CDATA[DbalPermissionsRepository]]></code>
-      <code><![CDATA[new DbalPermissionsRepository(
-            $matches['serviceName'],
-            $connection,
-            $hydrator,
-        )]]></code>
-    </DeprecatedClass>
-  </file>
-  <file src="src/Permission/Repository/Exception/NoPermissionWithIdentity.php">
-    <DeprecatedInterface>
-      <code><![CDATA[NoPermissionWithIdentity]]></code>
-    </DeprecatedInterface>
-  </file>
-  <file src="src/Permission/Repository/PermissionsRepository.php">
-    <DeprecatedClass>
-      <code><![CDATA[Flags]]></code>
-      <code><![CDATA[Permission]]></code>
-      <code><![CDATA[Permission::class]]></code>
-      <code><![CDATA[ResourceSet<Permission>]]></code>
+      <code><![CDATA[?By]]></code>
+      <code><![CDATA[?By]]></code>
+      <code><![CDATA[iterable<int, array{action: string | null, by: By | null, duration: int, points: int}>]]></code>
     </DeprecatedClass>
   </file>
 </files>

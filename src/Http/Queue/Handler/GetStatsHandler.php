@@ -19,8 +19,8 @@ use LesValueObject\Number\Exception\NotMultipleOf;
 use LesHttp\Middleware\Route\Handler\RouteHandler;
 use LesHttp\Middleware\Route\Handler\Response\HandleResponse;
 use LesAbstractService\Http\Queue\Handler\Response\GetStatsResponse;
-use LesHttp\Middleware\Route\Handler\Response\SuccessHandleResponse;
 use LesAbstractService\Http\Queue\Handler\Parameters\GetStatsParameters;
+use LesHttp\Middleware\Route\Handler\Response\Success\GeneralHandleResponse;
 
 #[DocHttpResponse(GetStatsResponse::class)]
 #[DocInput(GetStatsParameters::class)]
@@ -41,7 +41,7 @@ final class GetStatsHandler implements RouteHandler
     #[Override]
     public function handle(ServerRequestInterface $request, Route $route): HandleResponse
     {
-        return new SuccessHandleResponse(
+        return new GeneralHandleResponse(
             [
                 'result' => [
                     'processable' => $this->queue->countProcessable(),

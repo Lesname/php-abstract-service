@@ -8,7 +8,7 @@ use Override;
 use LesValueObject\Number\Int\Date\MilliTimestamp;
 
 /**
- * @psalm-mutable
+ * @deprecated
  */
 final class StaticClock extends AbstractClock
 {

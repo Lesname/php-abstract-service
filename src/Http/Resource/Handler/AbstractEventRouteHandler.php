@@ -33,6 +33,7 @@ abstract class AbstractEventRouteHandler implements RouteHandler
     public function __construct(
         private readonly Hydrator $hydrator,
         private readonly Store $store,
+        // @phpstan-ignore-next-line
         private readonly Clock $clock,
     ) {}
 
@@ -74,7 +75,7 @@ abstract class AbstractEventRouteHandler implements RouteHandler
      */
     protected function getEventClass(ServerRequestInterface $request, Route $route): string
     {
-        $event = $route->getOption('event');
+        $event = $route->getOptions()->get('event');
 
         if (!is_string($event) || !is_subclass_of($event, Event::class)) {
             throw new RuntimeException();
@@ -95,6 +96,7 @@ abstract class AbstractEventRouteHandler implements RouteHandler
         $data = $request->getParsedBody();
         assert(is_array($data));
 
+        // @phpstan-ignore-next-line
         $data['occurredOn'] = $this->clock->milliTimestamp();
         $data['headers'] = Headers::fromRequest($request);
 

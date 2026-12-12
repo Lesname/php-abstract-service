@@ -8,7 +8,7 @@ use LesValueObject\Number\Int\Date\Timestamp;
 use LesValueObject\Number\Int\Date\MilliTimestamp;
 
 /**
- * @psalm-mutable
+ * @deprecated
  */
 interface Clock
 {

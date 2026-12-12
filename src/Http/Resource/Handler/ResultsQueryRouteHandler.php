@@ -9,7 +9,7 @@ use RuntimeException;
 use LesHttp\Middleware\Route\Handler\Response\HandleResponse;
 use LesDocumentor\Type\Document\Wrapper\Attribute\DocTypeWrapper;
 use LesDocumentor\Type\Document\Wrapper\ResultsTypeDocumentWrapper;
-use LesHttp\Middleware\Route\Handler\Response\SuccessHandleResponse;
+use LesHttp\Middleware\Route\Handler\Response\Success\GeneralHandleResponse;
 
 #[DocTypeWrapper(ResultsTypeDocumentWrapper::class)]
 final class ResultsQueryRouteHandler extends AbstractQueryRouteHandler
@@ -24,8 +24,7 @@ final class ResultsQueryRouteHandler extends AbstractQueryRouteHandler
             throw new RuntimeException();
         }
 
-        // @phpstan-ignore possiblyImpure.new
-        return new SuccessHandleResponse(
+        return new GeneralHandleResponse(
             [
                 'results' => $output,
                 'meta' => [

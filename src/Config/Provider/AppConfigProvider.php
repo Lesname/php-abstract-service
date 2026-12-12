@@ -13,15 +13,10 @@ use LesHydrator\Config\ConfigProvider as HydratorConfigProvider;
 use LesToken\Config\ConfigProvider as TokenConfigProvider;
 use LesValidator\Config\ConfigProvider as ValidatorConfigProvider;
 
-/**
- * @psalm-immutable
- */
 final class AppConfigProvider
 {
     /**
      * @return array<mixed>
-     *
-     * @psalm-mutation-free
      */
     public function __invoke(): array
     {

@@ -24,18 +24,18 @@ final class ReanimateCommand extends Command
     #[Override]
     protected function configure(): void
     {
-        $this->addOption('page', mode: InputOption::VALUE_OPTIONAL, default: 1);
-        $this->addOption('perPage', mode: InputOption::VALUE_OPTIONAL, default: 25);
+        $this->addOption('page', mode: InputOption::VALUE_OPTIONAL, default: '1');
+        $this->addOption('perPage', mode: InputOption::VALUE_OPTIONAL, default: '25');
     }
 
     #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $page = $input->getOption('page');
-        assert(is_int($page) || is_string($page));
+        assert(is_string($page));
 
         $perPage = $input->getOption('perPage');
-        assert(is_int($perPage) || is_string($perPage));
+        assert(is_string($perPage));
         $perPage = (int)$perPage;
 
         $maxPerPage = PerPage::getMaximumValue();
