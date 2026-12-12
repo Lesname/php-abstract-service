@@ -6,8 +6,10 @@ namespace LesAbstractService\Config\Provider;
 
 use Monolog\Logger;
 use Psr\Log\LoggerInterface;
+use Psr\Clock\ClockInterface;
 use LesAbstractService\Application;
 use LesAbstractService\Clock\Clock;
+use Symfony\Component\Clock\NativeClock;
 use LesAbstractService\Clock\ActiveClock;
 use LesAbstractService\Cli\Queue\QuitCommand;
 use LesAbstractService\Cli\Cache\ClearCommand;
@@ -57,10 +59,14 @@ final class BaseConfigProvider
 
                     // @phpstan-ignore-next-line
                     Clock::class => ActiveClock::class,
+
+                    ClockInterface::class => NativeClock::class,
                 ],
                 'invokables' => [
                     // @phpstan-ignore-next-line
                     ActiveClock::class => ActiveClock::class,
+
+                    NativeClock::class => NativeClock::class,
                 ],
                 'factories' => [
                     Application::class => ReflectionFactory::class,
