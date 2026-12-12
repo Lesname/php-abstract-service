@@ -53,6 +53,9 @@
       <code><![CDATA[UpdateCommand::class]]></code>
       <code><![CDATA[UpdateCommand::class]]></code>
     </DeprecatedClass>
+    <DeprecatedInterface>
+      <code><![CDATA[Clock::class]]></code>
+    </DeprecatedInterface>
   </file>
   <file src="src/Config/Provider/ConfigProviderMerger.php">
     <MixedAssignment>
@@ -88,6 +91,9 @@
     </DeprecatedInterface>
   </file>
   <file src="src/Http/Resource/Handler/AbstractQueryRouteHandler.php">
+    <MixedAssignment>
+      <code><![CDATA[$value]]></code>
+    </MixedAssignment>
     <MixedMethodCall>
       <code><![CDATA[$proxy['method']]]></code>
     </MixedMethodCall>
@@ -98,6 +104,9 @@
     </DeprecatedInterface>
   </file>
   <file src="src/Http/Resource/Handler/CreateEventRouteHandlerFactory.php">
+    <DeprecatedInterface>
+      <code><![CDATA[Clock::class]]></code>
+    </DeprecatedInterface>
     <RedundantCondition>
       <code><![CDATA[assert($clock instanceof Clock)]]></code>
       <code><![CDATA[assert($hydrator instanceof Hydrator)]]></code>
