@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.37.0@20400b2bfdfab20a164faa9c6d1a513786d530b9">
+<files psalm-version="7.44.0@810b702c46c6ea83f85d37235b687ac99ddddbec">
   <file src="src/Application.php">
     <TaintedHeader>
       <code><![CDATA[header($header)]]></code>
@@ -42,6 +42,14 @@
     <DeprecatedInterface>
       <code><![CDATA[StaticClock]]></code>
     </DeprecatedInterface>
+  </file>
+  <file src="src/Config/Provider/AppConfigProvider.php">
+    <MixedArgumentTypeCoercion>
+      <code><![CDATA[$providers]]></code>
+    </MixedArgumentTypeCoercion>
+    <MixedMethodCall>
+      <code><![CDATA[new $className()]]></code>
+    </MixedMethodCall>
   </file>
   <file src="src/Config/Provider/BaseConfigProvider.php">
     <DeprecatedClass>
