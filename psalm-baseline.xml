@@ -88,6 +88,11 @@
       <code><![CDATA[$dependency]]></code>
     </MixedAssignment>
   </file>
+  <file src="src/Factory/Logger/Monolog/RollbarHandlerFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($logger instanceof RollbarLogger)]]></code>
+    </RedundantCondition>
+  </file>
   <file src="src/Factory/Symfony/Translator/TranslatorFactory.php">
     <RedundantCondition>
       <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
