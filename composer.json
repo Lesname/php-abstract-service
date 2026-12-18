@@ -37,6 +37,8 @@
   "require-dev": {
     "squizlabs/php_codesniffer": "^4.0.0",
 
+    "rollbar/rollbar": "^4.2.0",
+
     "phpunit/phpunit": "^13.0.0",
 
     "vimeo/psalm": "^7.0.0",

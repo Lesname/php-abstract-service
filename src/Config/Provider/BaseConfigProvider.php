@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace LesAbstractService\Config\Provider;
 
 use Monolog\Logger;
+use Rollbar\RollbarLogger;
 use Psr\Log\LoggerInterface;
 use Psr\Clock\ClockInterface;
 use LesAbstractService\Application;
 use LesAbstractService\Clock\Clock;
+use Monolog\Handler\RollbarHandler;
 use Symfony\Component\Clock\NativeClock;
 use LesAbstractService\Clock\ActiveClock;
 use LesAbstractService\Cli\Queue\QuitCommand;
@@ -25,7 +27,9 @@ use LesAbstractService\Cli\Queue\CountProcessingCommand;
 use LesAbstractService\Cli\Queue\CountProcessableCommand;
 use LesAbstractService\Cli\Documentor\WriteCommandFactory;
 use LesAbstractService\Factory\Container\ReflectionFactory;
+use LesAbstractService\Factory\Logger\Monolog\RollbarFactory;
 use LesAbstractService\Factory\Symfony\Translator\TranslatorFactory;
+use LesAbstractService\Factory\Logger\Monolog\RollbarHandlerFactory;
 use LesAbstractService\Http\Resource\Handler\CreateEventRouteHandler;
 use LesAbstractService\Http\Resource\Handler\UpdateEventRouteHandler;
 use LesAbstractService\Http\Resource\Handler\ResultQueryRouteHandler;
@@ -90,6 +94,9 @@ final class BaseConfigProvider
                     UpdateCommand::class => ReflectionFactory::class,
 
                     Logger::class => MonologFactory::class,
+
+                    RollbarLogger::class => RollbarFactory::class,
+                    RollbarHandler::class => RollbarHandlerFactory::class,
 
                     TranslatorInterface::class => TranslatorFactory::class,
 
