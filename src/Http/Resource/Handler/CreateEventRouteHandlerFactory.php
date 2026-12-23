@@ -6,8 +6,8 @@ namespace LesAbstractService\Http\Resource\Handler;
 
 use RuntimeException;
 use LesHydrator\Hydrator;
+use Psr\Clock\ClockInterface;
 use LesDomain\Event\Store\Store;
-use LesAbstractService\Clock\Clock;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Psr\Container\ContainerExceptionInterface;
@@ -40,9 +40,8 @@ final class CreateEventRouteHandlerFactory
         $store = $container->get(Store::class);
         assert($store instanceof Store);
 
-        // @phpstan-ignore classConstant.deprecatedInterface
-        $clock = $container->get(Clock::class);
-        assert($clock instanceof Clock);
+        $clock = $container->get(ClockInterface::class);
+        assert($clock instanceof ClockInterface);
 
         return new CreateEventRouteHandler(
             $identifierGenerator,

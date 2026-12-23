@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.44.0@810b702c46c6ea83f85d37235b687ac99ddddbec">
+<files psalm-version="7.49.0@a6df18c79367912ecf71c9cf8f2d44e033e8b872">
   <file src="src/Application.php">
     <TaintedHeader>
       <code><![CDATA[header($header)]]></code>
@@ -98,11 +98,6 @@
       <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
     </RedundantCondition>
   </file>
-  <file src="src/Http/Resource/Handler/AbstractEventRouteHandler.php">
-    <DeprecatedInterface>
-      <code><![CDATA[private]]></code>
-    </DeprecatedInterface>
-  </file>
   <file src="src/Http/Resource/Handler/AbstractQueryRouteHandler.php">
     <MixedAssignment>
       <code><![CDATA[$value]]></code>
@@ -111,17 +106,9 @@
       <code><![CDATA[$proxy['method']]]></code>
     </MixedMethodCall>
   </file>
-  <file src="src/Http/Resource/Handler/CreateEventRouteHandler.php">
-    <DeprecatedInterface>
-      <code><![CDATA[Clock]]></code>
-    </DeprecatedInterface>
-  </file>
   <file src="src/Http/Resource/Handler/CreateEventRouteHandlerFactory.php">
-    <DeprecatedInterface>
-      <code><![CDATA[Clock::class]]></code>
-    </DeprecatedInterface>
     <RedundantCondition>
-      <code><![CDATA[assert($clock instanceof Clock)]]></code>
+      <code><![CDATA[assert($clock instanceof ClockInterface)]]></code>
       <code><![CDATA[assert($hydrator instanceof Hydrator)]]></code>
       <code><![CDATA[assert($identifierGenerator instanceof IdentifierGenerator)]]></code>
       <code><![CDATA[assert($store instanceof Store)]]></code>

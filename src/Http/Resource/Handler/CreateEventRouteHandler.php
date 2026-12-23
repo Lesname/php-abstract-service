@@ -7,8 +7,8 @@ namespace LesAbstractService\Http\Resource\Handler;
 use Override;
 use LesHydrator\Hydrator;
 use LesDomain\Event\Event;
+use Psr\Clock\ClockInterface;
 use LesDomain\Event\Store\Store;
-use LesAbstractService\Clock\Clock;
 use Psr\Http\Message\ServerRequestInterface;
 use LesValueObject\String\Exception\TooLong;
 use LesValueObject\String\Exception\TooShort;
@@ -32,8 +32,7 @@ final class CreateEventRouteHandler extends AbstractEventRouteHandler
         private readonly string $projectName,
         Hydrator $hydrator,
         Store $store,
-        // @phpstan-ignore-next-line
-        Clock $clock,
+        ClockInterface $clock,
     ) {
         parent::__construct($hydrator, $store, $clock);
     }
