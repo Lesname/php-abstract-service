@@ -15,16 +15,19 @@ final class RollbarHandlerFactory
     {
         $config = $container->get('config');
         assert(is_array($config));
-        assert(is_array($config[RollbarHandler::class]));
 
         $logger = $container->get(RollbarLogger::class);
         assert($logger instanceof RollbarLogger);
 
         $level = Level::Debug;
 
-        if (isset($config[RollbarHandler::class]['level'])) {
-            $level = $config[RollbarHandler::class]['level'];
-            assert(is_string($level) || is_int($level) || $level instanceof Level);
+        if (isset($config[RollbarHandler::class]) && is_array($config[RollbarHandler::class])) {
+            $settings = $config[RollbarHandler::class];
+
+            if (isset($settings['level'])) {
+                $level = $settings['level'];
+                assert(is_string($level) || is_int($level) || $level instanceof Level);
+            }
         }
 
         return new RollbarHandler(

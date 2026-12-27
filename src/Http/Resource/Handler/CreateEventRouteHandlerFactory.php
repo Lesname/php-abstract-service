@@ -6,12 +6,12 @@ namespace LesAbstractService\Http\Resource\Handler;
 
 use RuntimeException;
 use LesHydrator\Hydrator;
-use LesDomain\Event\Store\Store;
-use LesAbstractService\Clock\Clock;
+use Psr\Clock\ClockInterface;
+use LesEvent\Publisher\Publisher;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Psr\Container\ContainerExceptionInterface;
-use LesDomain\Identifier\Generator\IdentifierGenerator;
+use LesResource\Identifier\Generator\IdentifierGenerator;
 
 final class CreateEventRouteHandlerFactory
 {
@@ -37,18 +37,17 @@ final class CreateEventRouteHandlerFactory
         $hydrator = $container->get(Hydrator::class);
         assert($hydrator instanceof Hydrator);
 
-        $store = $container->get(Store::class);
-        assert($store instanceof Store);
+        $publisher = $container->get(Publisher::class);
+        assert($publisher instanceof Publisher);
 
-        // @phpstan-ignore classConstant.deprecatedInterface
-        $clock = $container->get(Clock::class);
-        assert($clock instanceof Clock);
+        $clock = $container->get(ClockInterface::class);
+        assert($clock instanceof ClockInterface);
 
         return new CreateEventRouteHandler(
             $identifierGenerator,
             $matches['projectName'],
             $hydrator,
-            $store,
+            $publisher,
             $clock,
         );
     }

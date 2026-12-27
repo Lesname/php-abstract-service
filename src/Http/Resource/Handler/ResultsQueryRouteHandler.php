@@ -14,9 +14,6 @@ use LesHttp\Middleware\Route\Handler\Response\Success\GeneralHandleResponse;
 #[DocTypeWrapper(ResultsTypeDocumentWrapper::class)]
 final class ResultsQueryRouteHandler extends AbstractQueryRouteHandler
 {
-    /**
-     * @psalm-pure
-     */
     #[Override]
     protected function makeResponse(mixed $output): HandleResponse
     {

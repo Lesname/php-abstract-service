@@ -5,18 +5,22 @@ declare(strict_types=1);
 namespace LesAbstractService\Http\Resource\Handler;
 
 use Override;
+use LesEvent\Event;
 use RuntimeException;
 use LesHydrator\Hydrator;
-use LesDomain\Event\Event;
+use Psr\Clock\ClockInterface;
+use LesEvent\Property\Headers;
 use LesHttp\Router\Route\Route;
-use LesDomain\Event\Store\Store;
-use LesAbstractService\Clock\Clock;
-use LesDomain\Event\Property\Headers;
+use LesEvent\Publisher\Publisher;
 use Psr\Http\Message\ServerRequestInterface;
 use LesValueObject\String\Exception\TooLong;
 use LesValueObject\String\Exception\TooShort;
-use LesHttp\Router\Route\Exception\OptionNotSet;
+use LesValueObject\Number\Exception\MaxOutBounds;
+use LesValueObject\Number\Exception\MinOutBounds;
 use LesHttp\Middleware\Route\Handler\RouteHandler;
+use LesValueObject\Number\Int\Date\MilliTimestamp;
+use LesValueObject\Number\Exception\NotMultipleOf;
+use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use LesValueObject\String\Format\Exception\NotFormat;
 use LesHttp\Middleware\Route\Handler\Response\HandleResponse;
 
@@ -32,31 +36,37 @@ abstract class AbstractEventRouteHandler implements RouteHandler
      */
     public function __construct(
         private readonly Hydrator $hydrator,
-        private readonly Store $store,
-        // @phpstan-ignore-next-line
-        private readonly Clock $clock,
-    ) {}
+        private readonly Publisher $publisher,
+        private readonly ClockInterface $clock,
+    ) {
+    }
 
     /**
+     * @throws MaxOutBounds
+     * @throws MinOutBounds
      * @throws NotFormat
-     * @throws OptionNotSet
+     * @throws NotMultipleOf
      * @throws TooLong
      * @throws TooShort
+     * @throws ValueNotSet
      */
     #[Override]
     public function handle(ServerRequestInterface $request, Route $route): HandleResponse
     {
         $event = $this->makeEvent($request, $route);
-        $this->store->persist($event);
+        $this->publisher->publish($event);
 
         return $this->createResponse($request, $event);
     }
 
     /**
+     * @throws MaxOutBounds
+     * @throws MinOutBounds
      * @throws NotFormat
-     * @throws OptionNotSet
+     * @throws NotMultipleOf
      * @throws TooLong
      * @throws TooShort
+     * @throws ValueNotSet
      */
     protected function makeEvent(ServerRequestInterface $request, Route $route): Event
     {
@@ -69,9 +79,7 @@ abstract class AbstractEventRouteHandler implements RouteHandler
     /**
      * @return class-string<Event>
      *
-     * @throws OptionNotSet
-     *
-     * @psalm-mutation-free
+     * @throws ValueNotSet
      */
     protected function getEventClass(ServerRequestInterface $request, Route $route): string
     {
@@ -87,17 +95,19 @@ abstract class AbstractEventRouteHandler implements RouteHandler
     /**
      * @return array<mixed>
      *
-     * @throws TooLong
      * @throws TooShort
+     * @throws MaxOutBounds
+     * @throws MinOutBounds
+     * @throws NotMultipleOf
      * @throws NotFormat
+     * @throws TooLong
      */
     protected function getEventData(ServerRequestInterface $request): array
     {
         $data = $request->getParsedBody();
         assert(is_array($data));
 
-        // @phpstan-ignore-next-line
-        $data['occurredOn'] = $this->clock->milliTimestamp();
+        $data['occurredOn'] = MilliTimestamp::fromDateTime($this->clock->now());
         $data['headers'] = Headers::fromRequest($request);
 
         return $data;
