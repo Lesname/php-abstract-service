@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace LesAbstractService\Http\Resource\Handler;
 
 use Override;
+use LesEvent\Event;
 use RuntimeException;
 use LesHydrator\Hydrator;
-use LesDomain\Event\Event;
 use Psr\Clock\ClockInterface;
+use LesEvent\Property\Headers;
 use LesHttp\Router\Route\Route;
-use LesDomain\Event\Store\Store;
-use LesDomain\Event\Property\Headers;
+use LesEvent\Publisher\Publisher;
 use Psr\Http\Message\ServerRequestInterface;
 use LesValueObject\String\Exception\TooLong;
 use LesValueObject\String\Exception\TooShort;
@@ -36,7 +36,7 @@ abstract class AbstractEventRouteHandler implements RouteHandler
      */
     public function __construct(
         private readonly Hydrator $hydrator,
-        private readonly Store $store,
+        private readonly Publisher $publisher,
         private readonly ClockInterface $clock,
     ) {
     }
@@ -54,7 +54,7 @@ abstract class AbstractEventRouteHandler implements RouteHandler
     public function handle(ServerRequestInterface $request, Route $route): HandleResponse
     {
         $event = $this->makeEvent($request, $route);
-        $this->store->persist($event);
+        $this->publisher->publish($event);
 
         return $this->createResponse($request, $event);
     }

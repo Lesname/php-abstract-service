@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace LesAbstractService\Http\Route;
 
-use LesDomain\Event\Event;
+use LesEvent\Event;
 use LesValidator\Validator;
 use LesValueObject\ValueObject;
 use LesResource\Model\ResourceModel;

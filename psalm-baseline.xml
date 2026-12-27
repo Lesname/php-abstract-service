@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.49.0@a6df18c79367912ecf71c9cf8f2d44e033e8b872">
+<files psalm-version="7.55.0@39c83fe39c3a25e2a4d1f3231a300f832397f774">
   <file src="src/Application.php">
     <TaintedHeader>
       <code><![CDATA[header($header)]]></code>
@@ -111,7 +111,7 @@
       <code><![CDATA[assert($clock instanceof ClockInterface)]]></code>
       <code><![CDATA[assert($hydrator instanceof Hydrator)]]></code>
       <code><![CDATA[assert($identifierGenerator instanceof IdentifierGenerator)]]></code>
-      <code><![CDATA[assert($store instanceof Store)]]></code>
+      <code><![CDATA[assert($publisher instanceof Publisher)]]></code>
     </RedundantCondition>
   </file>
   <file src="src/Middleware/Throttle/ThrottleBuilder.php">

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace LesAbstractService\Http\Resource\Handler;
 
 use Override;
-use LesDomain\Event\Event;
+use LesEvent\Event;
 use Psr\Http\Message\ServerRequestInterface;
 use LesDocumentor\Route\Attribute\DocHttpResponse;
 use LesDocumentor\Route\Attribute\DocInputProvided;

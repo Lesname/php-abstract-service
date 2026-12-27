@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace LesAbstractService\Config\Provider;
 
 use RuntimeException;
+use LesEvent\Config\ConfigProvider as EventConfigProvider;
 use LesCache\Config\ConfigProvider as CacheConfigProvider;
 use LesDatabase\Config\ConfigProvider as DatabaseConfigProvider;
-use LesDomain\Config\ConfigProvider as DomainConfigProvider;
 use LesDocumentor\Config\ConfigProvider as DocumentorConfigProvider;
 use LesHttp\Config\ConfigProvider as HttpConfigProvider;
 use LesHydrator\Config\ConfigProvider as HydratorConfigProvider;
@@ -22,7 +22,7 @@ final class AppConfigProvider
         CacheConfigProvider::class => null,
         DatabaseConfigProvider::class => null,
         DocumentorConfigProvider::class => null,
-        DomainConfigProvider::class => null,
+        EventConfigProvider::class => null,
         HttpConfigProvider::class => null,
         HydratorConfigProvider::class => null,
         TokenConfigProvider::class => null,
