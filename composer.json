@@ -19,8 +19,6 @@
     "lesname/value-object": "^0.8.0",
     "lesname/token": "^0.5.0",
 
-    "laminas/laminas-stratigility": "^4.3.1",
-
     "monolog/monolog": "^3.0.0",
 
     "symfony/console": "^8.0.0",
