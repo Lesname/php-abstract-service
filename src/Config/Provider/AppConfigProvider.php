@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesAbstractService\Config\Provider;
 
 use RuntimeException;
+use LesResource\Config\ConfigProvider as ResourceConfigProvider;
 use LesEvent\Config\ConfigProvider as EventConfigProvider;
 use LesCache\Config\ConfigProvider as CacheConfigProvider;
 use LesDatabase\Config\ConfigProvider as DatabaseConfigProvider;
@@ -27,6 +28,7 @@ final class AppConfigProvider
         HydratorConfigProvider::class => null,
         TokenConfigProvider::class => null,
         ValidatorConfigProvider::class => null,
+        ResourceConfigProvider::class => null,
     ];
 
     /**
