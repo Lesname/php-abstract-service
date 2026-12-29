@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesAbstractService\Config\Provider;
 
 use RuntimeException;
+use LesResource\Config\ConfigProvider as ResourceConfigProvider;
 use LesEvent\Config\ConfigProvider as EventConfigProvider;
 use LesCache\Config\ConfigProvider as CacheConfigProvider;
 use LesDatabase\Config\ConfigProvider as DatabaseConfigProvider;
@@ -27,13 +28,18 @@ final class AppConfigProvider
         HydratorConfigProvider::class => null,
         TokenConfigProvider::class => null,
         ValidatorConfigProvider::class => null,
+        ResourceConfigProvider::class => null,
     ];
 
     /**
      * @param array<callable&object> $overwriteProviders
+     * @param array<class-string> $excludeProviders
      */
-    public function __construct(array $overwriteProviders = [])
-    {
+    public function __construct(
+        /** @deprecated */
+        array $overwriteProviders = [],
+        private readonly array $excludeProviders = [],
+    ) {
         foreach ($overwriteProviders as $provider) {
             if (!array_key_exists($provider::class, $this->providers)) {
                 throw new RuntimeException(sprintf('Provider "%s" is not supported', $provider::class));
@@ -51,6 +57,10 @@ final class AppConfigProvider
         $providers = [];
 
         foreach ($this->providers as $className => $provider) {
+            if (in_array($className, $this->excludeProviders, true)) {
+                continue;
+            }
+
             if ($provider === null) {
                 $provider = new $className();
                 assert(is_callable($provider));
