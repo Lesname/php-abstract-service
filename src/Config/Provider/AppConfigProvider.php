@@ -33,9 +33,13 @@ final class AppConfigProvider
 
     /**
      * @param array<callable&object> $overwriteProviders
+     * @param array<class-string> $excludeProviders
      */
-    public function __construct(array $overwriteProviders = [])
-    {
+    public function __construct(
+        /** @deprecated */
+        array $overwriteProviders = [],
+        private readonly array $excludeProviders = [],
+    ) {
         foreach ($overwriteProviders as $provider) {
             if (!array_key_exists($provider::class, $this->providers)) {
                 throw new RuntimeException(sprintf('Provider "%s" is not supported', $provider::class));
@@ -53,6 +57,10 @@ final class AppConfigProvider
         $providers = [];
 
         foreach ($this->providers as $className => $provider) {
+            if (in_array($className, $this->excludeProviders, true)) {
+                continue;
+            }
+
             if ($provider === null) {
                 $provider = new $className();
                 assert(is_callable($provider));
